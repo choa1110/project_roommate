@@ -1,0 +1,54 @@
+
+services:
+  # 1. 데이터베이스 (PostgreSQL)
+  db:
+    image: postgres:15
+    container_name: campus-db
+    environment:
+      POSTGRES_DB: campus_roommate
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  # 2. 백엔드 서버 (Spring Boot)
+  backend:
+    build: ./backend  # <-- backend 폴더를 바라보게 설정
+    container_name: campus-server
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      # DB 접속 주소를 'localhost'가 아닌 서비스명 'db'로 해야 함
+      SPRING_PROFILES_ACTIVE: fresh
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/campus_roommate
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?required}
+      APP_LOGIN_CALLBACK: ${APP_LOGIN_CALLBACK:-unihouse://oauth2/callback}
+      APP_WEB_ORIGIN: ${APP_WEB_ORIGIN:-http://localhost:8081}
+      APP_REVIEWER_EMAIL: ${APP_REVIEWER_EMAIL:-}
+      APP_MAIL_ENABLED: ${APP_MAIL_ENABLED:-false}
+      APP_CAMPUS_DOMAINS: ${APP_CAMPUS_DOMAINS:-}
+      APP_CAMPUS_KEY: ${APP_CAMPUS_KEY:-}
+      APP_MAIL_FROM: ${APP_MAIL_FROM:-}
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-587}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+      MANAGEMENT_HEALTH_MAIL_ENABLED: "false"
+      VIDEO_ENABLED: ${VIDEO_ENABLED:-false}
+      AWS_S3_BUCKET_OUTPUT: ${AWS_S3_BUCKET_OUTPUT:-}
+      AWS_REGION: ${AWS_REGION:-ap-northeast-2}
+      AWS_S3_BUCKET_SOURCE: ${AWS_S3_BUCKET_SOURCE:-}
+      AWS_CLOUDFRONT_URL: ${AWS_CLOUDFRONT_URL:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?required}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:?required}
+      JWT_SECRET: ${JWT_SECRET:?required}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+    depends_on:
+      - db
+
+volumes:
+  db_data:

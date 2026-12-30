@@ -1,0 +1,2 @@
+update campus_review set finding='SUPPORTED', evidence='https://cms.handong.edu/dcp/editor/files/Handong%20Encyclopedia%281%29.pdf#page=30', reviewed_on=date '2026-12-21' where school='한동대학교' and finding='UNCONFIRMED';
+update campus_review set finding='SUPPORTED', evidence='https://busunessadministration.deu.ac.kr/www/deu-education.do?articleNo=53967&attachNo=92385&mode=download#page=1', reviewed_on=date '2026-12-21' where school='동의대학교' and finding='UNCONFIRMED';

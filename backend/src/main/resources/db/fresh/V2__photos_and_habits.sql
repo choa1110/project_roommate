@@ -1,0 +1,7 @@
+CREATE TABLE house_photo (
+    id BIGSERIAL PRIMARY KEY,
+    pixels BYTEA NOT NULL
+);
+ALTER TABLE house ADD COLUMN photo_id BIGINT UNIQUE REFERENCES house_photo(id);
+ALTER TABLE member ADD COLUMN avatar BYTEA;
+ALTER TABLE post ADD COLUMN lifestyle VARCHAR(255);
